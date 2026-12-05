@@ -512,7 +512,9 @@ def main() -> None:
     parser.add_argument("--scenarios", nargs="+", default=list(WORKLOAD_MATRIX.keys()), choices=list(WORKLOAD_MATRIX.keys()))
     parser.add_argument("--sizes", nargs="+", type=int, default=None)
     parser.add_argument("--seeds", nargs="+", type=int, default=FINAL_TEST_SEEDS)
+    parser.add_argument("--algo-seeds", nargs="+", type=int, default=STOCHASTIC_ALGO_SEEDS)
     parser.add_argument("--algorithms", nargs="+", default=ALL_12_ALGOS, choices=ALL_12_ALGOS)
+    parser.add_argument("--tasks-file", default=None, help="Optional JSON list of {scenario, jobs, seed} tasks.")
     parser.add_argument("--no-resume", action="store_true", help="Do not skip already-checkpointed runs.")
     parser.add_argument("--smoke-test", action="store_true", help="Run 1 seed (9001) across sizes 50, 100, 250 on MEDIUM.")
     parser.add_argument("--finalize-only", action="store_true", help="Only consolidate existing checkpoints.")
@@ -541,6 +543,9 @@ def main() -> None:
 
     if args.smoke_test:
         plan = [("MEDIUM", [50, 100, 250], [9001], [10])]
+    elif args.tasks_file:
+        task_items = json.loads(Path(args.tasks_file).read_text(encoding="utf-8"))
+        plan = [(t["scenario"], [int(t["jobs"])], [int(t["seed"])], None) for t in task_items]
     else:
         plan = [
             (
@@ -584,7 +589,7 @@ def main() -> None:
                     elif algo in DETERMINISTIC_ALGOS:
                         a_seeds = DETERMINISTIC_ALGO_SEEDS
                     else:
-                        a_seeds = STOCHASTIC_ALGO_SEEDS
+                        a_seeds = list(args.algo_seeds)
 
                     is_enhanced = algo in RL_ENHANCED_ALGOS
                     tr_ws = train_multi if is_enhanced else train_single
