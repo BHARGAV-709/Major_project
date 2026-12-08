@@ -1,0 +1,398 @@
+[
+  {
+    "workload": "LIGHT-100-1001",
+    "scenario": "LIGHT",
+    "jobs": 100,
+    "seed": 1001,
+    "rem_runs": 40,
+    "ref_sec": 495.54,
+    "platform": "laptop"
+  },
+  {
+    "workload": "LIGHT-100-1002",
+    "scenario": "LIGHT",
+    "jobs": 100,
+    "seed": 1002,
+    "rem_runs": 40,
+    "ref_sec": 495.54,
+    "platform": "laptop"
+  },
+  {
+    "workload": "LIGHT-100-1003",
+    "scenario": "LIGHT",
+    "jobs": 100,
+    "seed": 1003,
+    "rem_runs": 40,
+    "ref_sec": 495.54,
+    "platform": "laptop"
+  },
+  {
+    "workload": "LIGHT-100-1004",
+    "scenario": "LIGHT",
+    "jobs": 100,
+    "seed": 1004,
+    "rem_runs": 40,
+    "ref_sec": 495.54,
+    "platform": "laptop"
+  },
+  {
+    "workload": "LIGHT-100-1005",
+    "scenario": "LIGHT",
+    "jobs": 100,
+    "seed": 1005,
+    "rem_runs": 40,
+    "ref_sec": 495.54,
+    "platform": "laptop"
+  },
+  {
+    "workload": "LIGHT-100-1006",
+    "scenario": "LIGHT",
+    "jobs": 100,
+    "seed": 1006,
+    "rem_runs": 2,
+    "ref_sec": 133.64,
+    "platform": "laptop"
+  },
+  {
+    "workload": "LIGHT-100-1007",
+    "scenario": "LIGHT",
+    "jobs": 100,
+    "seed": 1007,
+    "rem_runs": 40,
+    "ref_sec": 495.54,
+    "platform": "laptop"
+  },
+  {
+    "workload": "LIGHT-100-1008",
+    "scenario": "LIGHT",
+    "jobs": 100,
+    "seed": 1008,
+    "rem_runs": 40,
+    "ref_sec": 495.54,
+    "platform": "laptop"
+  },
+  {
+    "workload": "LIGHT-100-1009",
+    "scenario": "LIGHT",
+    "jobs": 100,
+    "seed": 1009,
+    "rem_runs": 40,
+    "ref_sec": 495.54,
+    "platform": "laptop"
+  },
+  {
+    "workload": "LIGHT-100-1010",
+    "scenario": "LIGHT",
+    "jobs": 100,
+    "seed": 1010,
+    "rem_runs": 40,
+    "ref_sec": 495.54,
+    "platform": "laptop"
+  },
+  {
+    "workload": "MEDIUM-100-1001",
+    "scenario": "MEDIUM",
+    "jobs": 100,
+    "seed": 1001,
+    "rem_runs": 40,
+    "ref_sec": 495.54,
+    "platform": "laptop"
+  },
+  {
+    "workload": "MEDIUM-100-1002",
+    "scenario": "MEDIUM",
+    "jobs": 100,
+    "seed": 1002,
+    "rem_runs": 40,
+    "ref_sec": 495.54,
+    "platform": "laptop"
+  },
+  {
+    "workload": "MEDIUM-100-1003",
+    "scenario": "MEDIUM",
+    "jobs": 100,
+    "seed": 1003,
+    "rem_runs": 40,
+    "ref_sec": 495.54,
+    "platform": "laptop"
+  },
+  {
+    "workload": "MEDIUM-100-1004",
+    "scenario": "MEDIUM",
+    "jobs": 100,
+    "seed": 1004,
+    "rem_runs": 40,
+    "ref_sec": 495.54,
+    "platform": "laptop"
+  },
+  {
+    "workload": "MEDIUM-100-1005",
+    "scenario": "MEDIUM",
+    "jobs": 100,
+    "seed": 1005,
+    "rem_runs": 40,
+    "ref_sec": 495.54,
+    "platform": "laptop"
+  },
+  {
+    "workload": "MEDIUM-100-1006",
+    "scenario": "MEDIUM",
+    "jobs": 100,
+    "seed": 1006,
+    "rem_runs": 40,
+    "ref_sec": 495.54,
+    "platform": "laptop"
+  },
+  {
+    "workload": "MEDIUM-100-1007",
+    "scenario": "MEDIUM",
+    "jobs": 100,
+    "seed": 1007,
+    "rem_runs": 40,
+    "ref_sec": 495.54,
+    "platform": "laptop"
+  },
+  {
+    "workload": "MEDIUM-100-1008",
+    "scenario": "MEDIUM",
+    "jobs": 100,
+    "seed": 1008,
+    "rem_runs": 40,
+    "ref_sec": 495.54,
+    "platform": "laptop"
+  },
+  {
+    "workload": "MEDIUM-100-1009",
+    "scenario": "MEDIUM",
+    "jobs": 100,
+    "seed": 1009,
+    "rem_runs": 40,
+    "ref_sec": 495.54,
+    "platform": "laptop"
+  },
+  {
+    "workload": "MEDIUM-100-1010",
+    "scenario": "MEDIUM",
+    "jobs": 100,
+    "seed": 1010,
+    "rem_runs": 40,
+    "ref_sec": 495.54,
+    "platform": "laptop"
+  },
+  {
+    "workload": "HEAVY-100-1001",
+    "scenario": "HEAVY",
+    "jobs": 100,
+    "seed": 1001,
+    "rem_runs": 40,
+    "ref_sec": 495.54,
+    "platform": "laptop"
+  },
+  {
+    "workload": "HEAVY-100-1002",
+    "scenario": "HEAVY",
+    "jobs": 100,
+    "seed": 1002,
+    "rem_runs": 40,
+    "ref_sec": 495.54,
+    "platform": "laptop"
+  },
+  {
+    "workload": "HEAVY-100-1003",
+    "scenario": "HEAVY",
+    "jobs": 100,
+    "seed": 1003,
+    "rem_runs": 40,
+    "ref_sec": 495.54,
+    "platform": "laptop"
+  },
+  {
+    "workload": "HEAVY-100-1004",
+    "scenario": "HEAVY",
+    "jobs": 100,
+    "seed": 1004,
+    "rem_runs": 3,
+    "ref_sec": 200.46,
+    "platform": "laptop"
+  },
+  {
+    "workload": "HEAVY-100-1005",
+    "scenario": "HEAVY",
+    "jobs": 100,
+    "seed": 1005,
+    "rem_runs": 40,
+    "ref_sec": 495.54,
+    "platform": "laptop"
+  },
+  {
+    "workload": "HEAVY-100-1006",
+    "scenario": "HEAVY",
+    "jobs": 100,
+    "seed": 1006,
+    "rem_runs": 40,
+    "ref_sec": 495.54,
+    "platform": "laptop"
+  },
+  {
+    "workload": "HEAVY-100-1007",
+    "scenario": "HEAVY",
+    "jobs": 100,
+    "seed": 1007,
+    "rem_runs": 40,
+    "ref_sec": 495.54,
+    "platform": "laptop"
+  },
+  {
+    "workload": "HEAVY-100-1008",
+    "scenario": "HEAVY",
+    "jobs": 100,
+    "seed": 1008,
+    "rem_runs": 40,
+    "ref_sec": 495.54,
+    "platform": "laptop"
+  },
+  {
+    "workload": "HEAVY-100-1009",
+    "scenario": "HEAVY",
+    "jobs": 100,
+    "seed": 1009,
+    "rem_runs": 40,
+    "ref_sec": 495.54,
+    "platform": "laptop"
+  },
+  {
+    "workload": "BURSTY-100-1005",
+    "scenario": "BURSTY",
+    "jobs": 100,
+    "seed": 1005,
+    "rem_runs": 5,
+    "ref_sec": 123.94,
+    "platform": "laptop"
+  },
+  {
+    "workload": "BURSTY-100-1006",
+    "scenario": "BURSTY",
+    "jobs": 100,
+    "seed": 1006,
+    "rem_runs": 5,
+    "ref_sec": 131.11,
+    "platform": "laptop"
+  },
+  {
+    "workload": "BURSTY-100-1007",
+    "scenario": "BURSTY",
+    "jobs": 100,
+    "seed": 1007,
+    "rem_runs": 3,
+    "ref_sec": 200.46,
+    "platform": "laptop"
+  },
+  {
+    "workload": "BURSTY-100-1008",
+    "scenario": "BURSTY",
+    "jobs": 100,
+    "seed": 1008,
+    "rem_runs": 3,
+    "ref_sec": 200.46,
+    "platform": "laptop"
+  },
+  {
+    "workload": "BURSTY-100-1010",
+    "scenario": "BURSTY",
+    "jobs": 100,
+    "seed": 1010,
+    "rem_runs": 40,
+    "ref_sec": 495.54,
+    "platform": "laptop"
+  },
+  {
+    "workload": "OVERLOADED-100-1001",
+    "scenario": "OVERLOADED",
+    "jobs": 100,
+    "seed": 1001,
+    "rem_runs": 40,
+    "ref_sec": 495.54,
+    "platform": "laptop"
+  },
+  {
+    "workload": "OVERLOADED-100-1002",
+    "scenario": "OVERLOADED",
+    "jobs": 100,
+    "seed": 1002,
+    "rem_runs": 40,
+    "ref_sec": 495.54,
+    "platform": "laptop"
+  },
+  {
+    "workload": "OVERLOADED-100-1003",
+    "scenario": "OVERLOADED",
+    "jobs": 100,
+    "seed": 1003,
+    "rem_runs": 40,
+    "ref_sec": 495.54,
+    "platform": "laptop"
+  },
+  {
+    "workload": "OVERLOADED-100-1004",
+    "scenario": "OVERLOADED",
+    "jobs": 100,
+    "seed": 1004,
+    "rem_runs": 40,
+    "ref_sec": 495.54,
+    "platform": "laptop"
+  },
+  {
+    "workload": "OVERLOADED-100-1005",
+    "scenario": "OVERLOADED",
+    "jobs": 100,
+    "seed": 1005,
+    "rem_runs": 40,
+    "ref_sec": 495.54,
+    "platform": "laptop"
+  },
+  {
+    "workload": "OVERLOADED-100-1006",
+    "scenario": "OVERLOADED",
+    "jobs": 100,
+    "seed": 1006,
+    "rem_runs": 40,
+    "ref_sec": 495.54,
+    "platform": "laptop"
+  },
+  {
+    "workload": "OVERLOADED-100-1007",
+    "scenario": "OVERLOADED",
+    "jobs": 100,
+    "seed": 1007,
+    "rem_runs": 40,
+    "ref_sec": 495.54,
+    "platform": "laptop"
+  },
+  {
+    "workload": "OVERLOADED-100-1008",
+    "scenario": "OVERLOADED",
+    "jobs": 100,
+    "seed": 1008,
+    "rem_runs": 40,
+    "ref_sec": 495.54,
+    "platform": "laptop"
+  },
+  {
+    "workload": "OVERLOADED-100-1009",
+    "scenario": "OVERLOADED",
+    "jobs": 100,
+    "seed": 1009,
+    "rem_runs": 40,
+    "ref_sec": 495.54,
+    "platform": "laptop"
+  },
+  {
+    "workload": "OVERLOADED-100-1010",
+    "scenario": "OVERLOADED",
+    "jobs": 100,
+    "seed": 1010,
+    "rem_runs": 40,
+    "ref_sec": 495.54,
+    "platform": "laptop"
+  }
+]

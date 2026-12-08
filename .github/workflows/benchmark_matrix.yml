@@ -1,0 +1,188 @@
+name: Distributed Research Benchmark (GitHub Actions Matrix)
+
+on:
+  push:
+    branches:
+      - research-benchmark
+    paths:
+      - 'distributed_manifests/trigger_config.json'
+      - '.github/workflows/benchmark_matrix.yml'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Execution mode: smoke_test or full'
+        required: false
+        default: 'smoke_test'
+      shards:
+        description: 'Comma-separated shard IDs or "all" (gh_01..gh_18)'
+        required: false
+        default: 'all'
+
+jobs:
+  reproducibility-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      mode: ${{ steps.cfg.outputs.mode }}
+      shards: ${{ steps.cfg.outputs.shards }}
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+
+      - name: Read trigger configuration
+        id: cfg
+        run: |
+          python3 -c '
+          import json, os
+          cfg = json.load(open("distributed_manifests/trigger_config.json"))
+          mode = os.environ.get("IN_MODE") or cfg.get("mode", "smoke_test")
+          shards = os.environ.get("IN_SHARDS") or cfg.get("shards", "all")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"mode={mode}\nshards={shards}\n")
+          '
+        env:
+          IN_MODE: ${{ github.event.inputs.mode }}
+          IN_SHARDS: ${{ github.event.inputs.shards }}
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: 'pip'
+
+      - name: Install pinned CPU dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install --no-cache-dir -r requirements_pinned.txt --extra-index-url https://download.pytorch.org/whl/cpu || pip install --no-cache-dir -r requirements_pinned.txt
+
+      - name: Run cross-machine reproducibility check
+        env:
+          PYTHONPATH: ${{ github.workspace }}/backend
+          OMP_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+          NUMEXPR_NUM_THREADS: '1'
+        run: python verify_cross_machine.py
+
+      - name: Upload reproducibility verification artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gh-repro-verification
+          path: repro_verification.json
+
+  smoke-shard:
+    needs: reproducibility-check
+    if: needs.reproducibility-check.outputs.mode == 'smoke_test'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: 'pip'
+
+      - name: Install pinned CPU dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install --no-cache-dir -r requirements_pinned.txt --extra-index-url https://download.pytorch.org/whl/cpu || pip install --no-cache-dir -r requirements_pinned.txt
+
+      - name: Run single-shard GitHub Actions smoke test (LIGHT-250-1001, seed=10)
+        env:
+          PYTHONPATH: ${{ github.workspace }}/backend
+          OMP_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+          NUMEXPR_NUM_THREADS: '1'
+        run: |
+          python run_distributed_shard.py \
+            --shard-file "distributed_manifests/gh_smoke.json" \
+            --host-tag "github_actions_ubuntu" \
+            --algo-seeds 10 \
+            --out "shard_outputs/gh_smoke"
+
+      - name: Upload smoke test artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-gh-smoke
+          path: shard_outputs/gh_smoke
+          retention-days: 14
+
+  benchmark-shard:
+    needs: reproducibility-check
+    if: needs.reproducibility-check.outputs.mode == 'full'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        shard:
+          - gh_01
+          - gh_02
+          - gh_03
+          - gh_04
+          - gh_05
+          - gh_06
+          - gh_07
+          - gh_08
+          - gh_09
+          - gh_10
+          - gh_11
+          - gh_12
+          - gh_13
+          - gh_14
+          - gh_15
+          - gh_16
+          - gh_17
+          - gh_18
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+
+      - name: Filter selected shards
+        id: filter
+        run: |
+          INPUT="${{ needs.reproducibility-check.outputs.shards || 'all' }}"
+          if [ "$INPUT" = "all" ] || echo ",$INPUT," | grep -q ",${{ matrix.shard }},"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Python 3.10
+        if: steps.filter.outputs.run == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: 'pip'
+
+      - name: Install pinned CPU dependencies
+        if: steps.filter.outputs.run == 'true'
+        run: |
+          python -m pip install --upgrade pip
+          pip install --no-cache-dir -r requirements_pinned.txt --extra-index-url https://download.pytorch.org/whl/cpu || pip install --no-cache-dir -r requirements_pinned.txt
+
+      - name: Execute ${{ matrix.shard }}
+        if: steps.filter.outputs.run == 'true'
+        env:
+          PYTHONPATH: ${{ github.workspace }}/backend
+          OMP_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+          NUMEXPR_NUM_THREADS: '1'
+        run: |
+          python run_distributed_shard.py \
+            --shard-file "distributed_manifests/${{ matrix.shard }}.json" \
+            --host-tag "github_actions_ubuntu" \
+            --out "shard_outputs/${{ matrix.shard }}"
+
+      - name: Upload ${{ matrix.shard }} checkpoints, schedules, and verification
+        if: always() && steps.filter.outputs.run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-${{ matrix.shard }}
+          path: shard_outputs/${{ matrix.shard }}
+          if-no-files-found: warn
+          retention-days: 30

@@ -1,0 +1,11 @@
+[
+  {
+    "workload": "LIGHT-250-1003",
+    "scenario": "LIGHT",
+    "jobs": 250,
+    "seed": 1003,
+    "rem_runs": 40,
+    "ref_sec": 1367.19,
+    "platform": "github_actions"
+  }
+]

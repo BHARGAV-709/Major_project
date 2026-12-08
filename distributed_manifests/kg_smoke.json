@@ -1,0 +1,11 @@
+[
+  {
+    "workload": "BURSTY-250-1007",
+    "scenario": "BURSTY",
+    "jobs": 250,
+    "seed": 1007,
+    "rem_runs": 40,
+    "ref_sec": 1367.19,
+    "platform": "kaggle"
+  }
+]

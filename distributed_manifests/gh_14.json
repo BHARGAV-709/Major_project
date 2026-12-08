@@ -1,0 +1,20 @@
+[
+  {
+    "workload": "HEAVY-250-1009",
+    "scenario": "HEAVY",
+    "jobs": 250,
+    "seed": 1009,
+    "rem_runs": 40,
+    "ref_sec": 1367.19,
+    "platform": "github_actions"
+  },
+  {
+    "workload": "MEDIUM-250-1007",
+    "scenario": "MEDIUM",
+    "jobs": 250,
+    "seed": 1007,
+    "rem_runs": 40,
+    "ref_sec": 1367.19,
+    "platform": "github_actions"
+  }
+]

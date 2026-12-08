@@ -1,0 +1,24 @@
+{
+  "snapshot_completed_unique": 2896,
+  "remaining_total_runs": 3504,
+  "zero_overlap_verified": true,
+  "platforms": {
+    "laptop": {
+      "datasets": 44,
+      "runs": 1541,
+      "ref_cpu_h": 5.51
+    },
+    "github_actions": {
+      "datasets": 35,
+      "runs": 1400,
+      "shards": 18,
+      "ref_cpu_h": 13.29
+    },
+    "kaggle": {
+      "datasets": 15,
+      "runs": 563,
+      "batches": 5,
+      "ref_cpu_h": 5.47
+    }
+  }
+}

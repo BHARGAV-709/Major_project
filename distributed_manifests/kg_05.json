@@ -1,0 +1,29 @@
+[
+  {
+    "workload": "OVERLOADED-250-1001",
+    "scenario": "OVERLOADED",
+    "jobs": 250,
+    "seed": 1001,
+    "rem_runs": 40,
+    "ref_sec": 1367.19,
+    "platform": "kaggle"
+  },
+  {
+    "workload": "OVERLOADED-250-1006",
+    "scenario": "OVERLOADED",
+    "jobs": 250,
+    "seed": 1006,
+    "rem_runs": 40,
+    "ref_sec": 1367.19,
+    "platform": "kaggle"
+  },
+  {
+    "workload": "BURSTY-250-1003",
+    "scenario": "BURSTY",
+    "jobs": 250,
+    "seed": 1003,
+    "rem_runs": 3,
+    "ref_sec": 535.55,
+    "platform": "kaggle"
+  }
+]

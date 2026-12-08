@@ -513,6 +513,7 @@ def main() -> None:
     parser.add_argument("--sizes", nargs="+", type=int, default=None)
     parser.add_argument("--seeds", nargs="+", type=int, default=FINAL_TEST_SEEDS)
     parser.add_argument("--algo-seeds", nargs="+", type=int, default=STOCHASTIC_ALGO_SEEDS)
+    parser.add_argument("--max-jobs", type=int, default=None, help="Safe boundary cap: skip tasks with jobs > max_jobs.")
     parser.add_argument("--algorithms", nargs="+", default=ALL_12_ALGOS, choices=ALL_12_ALGOS)
     parser.add_argument("--tasks-file", default=None, help="Optional JSON list of {scenario, jobs, seed} tasks.")
     parser.add_argument("--no-resume", action="store_true", help="Do not skip already-checkpointed runs.")
@@ -559,6 +560,9 @@ def main() -> None:
 
     for scenario, sizes, w_seeds, forced_algo_seeds in plan:
         for n in sizes:
+            if args.max_jobs is not None and n > args.max_jobs:
+                print(f"[BOUNDARY] Skipping {scenario}-{n} (> --max-jobs {args.max_jobs})", flush=True)
+                continue
             sched_csv = sched_dir / f"{scenario}_{n}.csv"
             for w_seed in w_seeds:
                 key = f"{scenario}-{n}-{w_seed}"

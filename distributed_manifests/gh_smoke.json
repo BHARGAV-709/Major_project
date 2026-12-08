@@ -1,0 +1,11 @@
+[
+  {
+    "workload": "BURSTY-250-1001",
+    "scenario": "BURSTY",
+    "jobs": 250,
+    "seed": 1001,
+    "rem_runs": 40,
+    "ref_sec": 1367.19,
+    "platform": "github_actions"
+  }
+]
