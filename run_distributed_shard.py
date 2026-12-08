@@ -59,8 +59,11 @@ def main():
 
     num_w = min(hw["workers"], max(1, len(tasks)))
     buckets = [[] for _ in range(num_w)]
-    for idx, t in enumerate(sorted(tasks, key=lambda x: (-x.get("ref_sec", 0), x["scenario"], x["jobs"], x["seed"]))):
-        buckets[idx % num_w].append({"scenario": t["scenario"], "jobs": int(t["jobs"]), "seed": int(t["seed"])})
+    for idx, t in enumerate(sorted(tasks, key=lambda x: (-x.get("ref_sec", x.get("est_sec", 0)), x["scenario"], x["jobs"], x["seed"]))):
+        entry = {"scenario": t["scenario"], "jobs": int(t["jobs"]), "seed": int(t["seed"])}
+        if "only_runs" in t:
+            entry["only_runs"] = t["only_runs"]
+        buckets[idx % num_w].append(entry)
 
     env = os.environ.copy()
     env["PYTHONPATH"] = str(BACKEND_DIR)

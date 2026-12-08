@@ -1,20 +1,279 @@
 [
   {
-    "workload": "LIGHT-250-1001",
-    "scenario": "LIGHT",
-    "jobs": 250,
-    "seed": 1001,
-    "rem_runs": 40,
-    "ref_sec": 1367.19,
+    "workload": "MEDIUM-100-1003",
+    "scenario": "MEDIUM",
+    "jobs": 100,
+    "seed": 1003,
+    "only_runs": [
+      [
+        "DQN",
+        20
+      ],
+      [
+        "GA",
+        30
+      ]
+    ],
+    "rem_runs": 2,
+    "ref_sec": 82.31,
     "platform": "github_actions"
   },
   {
-    "workload": "MEDIUM-250-1009",
+    "workload": "MEDIUM-100-1004",
     "scenario": "MEDIUM",
-    "jobs": 250,
+    "jobs": 100,
+    "seed": 1004,
+    "only_runs": [
+      [
+        "Q-Learning",
+        40
+      ],
+      [
+        "FCFS",
+        10
+      ]
+    ],
+    "rem_runs": 2,
+    "ref_sec": 8.87,
+    "platform": "github_actions"
+  },
+  {
+    "workload": "MEDIUM-100-1006",
+    "scenario": "MEDIUM",
+    "jobs": 100,
+    "seed": 1006,
+    "only_runs": [
+      [
+        "DQN-Enhanced",
+        10
+      ]
+    ],
+    "rem_runs": 1,
+    "ref_sec": 255.97,
+    "platform": "github_actions"
+  },
+  {
+    "workload": "MEDIUM-100-1006",
+    "scenario": "MEDIUM",
+    "jobs": 100,
+    "seed": 1006,
+    "only_runs": [
+      [
+        "DQN",
+        50
+      ],
+      [
+        "Q-Learning-Enhanced",
+        10
+      ],
+      [
+        "SA",
+        50
+      ]
+    ],
+    "rem_runs": 3,
+    "ref_sec": 66.86,
+    "platform": "github_actions"
+  },
+  {
+    "workload": "MEDIUM-100-1009",
+    "scenario": "MEDIUM",
+    "jobs": 100,
     "seed": 1009,
-    "rem_runs": 40,
-    "ref_sec": 1367.19,
+    "only_runs": [
+      [
+        "GA",
+        30
+      ],
+      [
+        "PSO",
+        10
+      ]
+    ],
+    "rem_runs": 2,
+    "ref_sec": 51.22,
+    "platform": "github_actions"
+  },
+  {
+    "workload": "MEDIUM-100-1010",
+    "scenario": "MEDIUM",
+    "jobs": 100,
+    "seed": 1010,
+    "only_runs": [
+      [
+        "Q-Learning",
+        20
+      ],
+      [
+        "SJF",
+        10
+      ]
+    ],
+    "rem_runs": 2,
+    "ref_sec": 8.86,
+    "platform": "github_actions"
+  },
+  {
+    "workload": "OVERLOADED-100-1001",
+    "scenario": "OVERLOADED",
+    "jobs": 100,
+    "seed": 1001,
+    "only_runs": [
+      [
+        "DQN-Enhanced",
+        20
+      ]
+    ],
+    "rem_runs": 1,
+    "ref_sec": 222.93,
+    "platform": "github_actions"
+  },
+  {
+    "workload": "OVERLOADED-100-1001",
+    "scenario": "OVERLOADED",
+    "jobs": 100,
+    "seed": 1001,
+    "only_runs": [
+      [
+        "GA",
+        40
+      ],
+      [
+        "PSO",
+        50
+      ],
+      [
+        "Q-Learning-Enhanced",
+        40
+      ]
+    ],
+    "rem_runs": 3,
+    "ref_sec": 92.16,
+    "platform": "github_actions"
+  },
+  {
+    "workload": "OVERLOADED-100-1002",
+    "scenario": "OVERLOADED",
+    "jobs": 100,
+    "seed": 1002,
+    "only_runs": [
+      [
+        "DQN-Enhanced",
+        10
+      ]
+    ],
+    "rem_runs": 1,
+    "ref_sec": 222.93,
+    "platform": "github_actions"
+  },
+  {
+    "workload": "OVERLOADED-100-1002",
+    "scenario": "OVERLOADED",
+    "jobs": 100,
+    "seed": 1002,
+    "only_runs": [
+      [
+        "DQN",
+        30
+      ]
+    ],
+    "rem_runs": 1,
+    "ref_sec": 51.31,
+    "platform": "github_actions"
+  },
+  {
+    "workload": "OVERLOADED-100-1005",
+    "scenario": "OVERLOADED",
+    "jobs": 100,
+    "seed": 1005,
+    "only_runs": [
+      [
+        "SA",
+        40
+      ]
+    ],
+    "rem_runs": 1,
+    "ref_sec": 6.2,
+    "platform": "github_actions"
+  },
+  {
+    "workload": "OVERLOADED-100-1006",
+    "scenario": "OVERLOADED",
+    "jobs": 100,
+    "seed": 1006,
+    "only_runs": [
+      [
+        "DQN-Enhanced",
+        40
+      ]
+    ],
+    "rem_runs": 1,
+    "ref_sec": 222.93,
+    "platform": "github_actions"
+  },
+  {
+    "workload": "OVERLOADED-100-1006",
+    "scenario": "OVERLOADED",
+    "jobs": 100,
+    "seed": 1006,
+    "only_runs": [
+      [
+        "PSO",
+        50
+      ],
+      [
+        "Q-Learning-Enhanced",
+        20
+      ],
+      [
+        "Q-Learning",
+        10
+      ]
+    ],
+    "rem_runs": 3,
+    "ref_sec": 52.52,
+    "platform": "github_actions"
+  },
+  {
+    "workload": "OVERLOADED-100-1007",
+    "scenario": "OVERLOADED",
+    "jobs": 100,
+    "seed": 1007,
+    "only_runs": [
+      [
+        "DQN",
+        10
+      ],
+      [
+        "GA",
+        20
+      ]
+    ],
+    "rem_runs": 2,
+    "ref_sec": 97.95,
+    "platform": "github_actions"
+  },
+  {
+    "workload": "OVERLOADED-100-1009",
+    "scenario": "OVERLOADED",
+    "jobs": 100,
+    "seed": 1009,
+    "only_runs": [
+      [
+        "Q-Learning-Enhanced",
+        50
+      ],
+      [
+        "Q-Learning",
+        40
+      ],
+      [
+        "SA",
+        20
+      ]
+    ],
+    "rem_runs": 3,
+    "ref_sec": 21.36,
     "platform": "github_actions"
   }
 ]

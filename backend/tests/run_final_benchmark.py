@@ -543,10 +543,19 @@ def main() -> None:
     completed_keys = set() if args.no_resume else load_completed_keys(runs_jsonl)
 
     if args.smoke_test:
-        plan = [("MEDIUM", [50, 100, 250], [9001], [10])]
+        plan = [("MEDIUM", [50, 100, 250], [9001], [10], None)]
     elif args.tasks_file:
         task_items = json.loads(Path(args.tasks_file).read_text(encoding="utf-8"))
-        plan = [(t["scenario"], [int(t["jobs"])], [int(t["seed"])], None) for t in task_items]
+        plan = [
+            (
+                t["scenario"],
+                [int(t["jobs"])],
+                [int(t["seed"])],
+                None,
+                {(str(a), int(s)) for a, s in t["only_runs"]} if "only_runs" in t else None,
+            )
+            for t in task_items
+        ]
     else:
         plan = [
             (
@@ -554,11 +563,12 @@ def main() -> None:
                 [s for s in WORKLOAD_MATRIX[scen] if (args.sizes is None or s in args.sizes)],
                 args.seeds,
                 None,
+                None,
             )
             for scen in args.scenarios
         ]
 
-    for scenario, sizes, w_seeds, forced_algo_seeds in plan:
+    for scenario, sizes, w_seeds, forced_algo_seeds, allowed_runs in plan:
         for n in sizes:
             if args.max_jobs is not None and n > args.max_jobs:
                 print(f"[BOUNDARY] Skipping {scenario}-{n} (> --max-jobs {args.max_jobs})", flush=True)
@@ -600,6 +610,8 @@ def main() -> None:
                     tr_seeds = multi_train_seeds if is_enhanced else [single_train_seed]
 
                     for a_seed in a_seeds:
+                        if allowed_runs is not None and (algo, int(a_seed)) not in allowed_runs:
+                            continue
                         if (key, algo, a_seed) in completed_keys:
                             continue
 

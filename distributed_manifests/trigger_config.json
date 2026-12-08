@@ -1,5 +1,5 @@
 {
   "mode": "full",
   "shards": "all",
-  "note": "Set mode='smoke_test' for initial 1-shard verification; set mode='full' and push to launch all 18 shards."
+  "note": "Final sweep: 516 remaining 100-job runs cost-balanced across 18 GitHub Actions shards (5884/6400 complete)."
 }

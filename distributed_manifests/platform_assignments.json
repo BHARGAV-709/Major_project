@@ -1,24 +1,24 @@
 {
-  "snapshot_completed_unique": 3114,
-  "remaining_total_runs": 3286,
+  "snapshot_completed_unique": 5884,
+  "remaining_total_runs": 516,
   "zero_overlap_verified": true,
   "platforms": {
     "laptop": {
-      "datasets": 38,
-      "runs": 1323,
-      "ref_cpu_h": 4.55
+      "datasets": 0,
+      "runs": 0,
+      "ref_cpu_h": 0.0
     },
     "github_actions": {
-      "datasets": 35,
-      "runs": 1400,
+      "datasets": 16,
+      "runs": 516,
       "shards": 18,
-      "ref_cpu_h": 13.29
+      "ref_cpu_h": 7.32
     },
     "kaggle": {
-      "datasets": 15,
-      "runs": 563,
-      "batches": 5,
-      "ref_cpu_h": 5.47
+      "datasets": 0,
+      "runs": 0,
+      "batches": 0,
+      "ref_cpu_h": 0.0
     }
   }
 }
