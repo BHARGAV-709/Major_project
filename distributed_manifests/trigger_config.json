@@ -1,5 +1,5 @@
 {
-  "mode": "smoke_test",
+  "mode": "full",
   "shards": "all",
   "note": "Set mode='smoke_test' for initial 1-shard verification; set mode='full' and push to launch all 18 shards."
 }

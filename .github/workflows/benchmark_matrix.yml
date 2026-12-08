@@ -89,7 +89,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install --no-cache-dir -r requirements_pinned.txt --extra-index-url https://download.pytorch.org/whl/cpu || pip install --no-cache-dir -r requirements_pinned.txt
 
-      - name: Run single-shard GitHub Actions smoke test (LIGHT-250-1001, seed=10)
+      - name: Run single-shard GitHub Actions smoke test (BURSTY-250-1001, seed=10; kept separate)
         env:
           PYTHONPATH: ${{ github.workspace }}/backend
           OMP_NUM_THREADS: '1'

@@ -1,12 +1,12 @@
 {
-  "snapshot_completed_unique": 2896,
-  "remaining_total_runs": 3504,
+  "snapshot_completed_unique": 3114,
+  "remaining_total_runs": 3286,
   "zero_overlap_verified": true,
   "platforms": {
     "laptop": {
-      "datasets": 44,
-      "runs": 1541,
-      "ref_cpu_h": 5.51
+      "datasets": 38,
+      "runs": 1323,
+      "ref_cpu_h": 4.55
     },
     "github_actions": {
       "datasets": 35,

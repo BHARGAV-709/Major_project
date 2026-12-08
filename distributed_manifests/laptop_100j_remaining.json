@@ -45,15 +45,6 @@
     "platform": "laptop"
   },
   {
-    "workload": "LIGHT-100-1006",
-    "scenario": "LIGHT",
-    "jobs": 100,
-    "seed": 1006,
-    "rem_runs": 2,
-    "ref_sec": 133.64,
-    "platform": "laptop"
-  },
-  {
     "workload": "LIGHT-100-1007",
     "scenario": "LIGHT",
     "jobs": 100,
@@ -103,8 +94,8 @@
     "scenario": "MEDIUM",
     "jobs": 100,
     "seed": 1002,
-    "rem_runs": 40,
-    "ref_sec": 495.54,
+    "rem_runs": 3,
+    "ref_sec": 37.17,
     "platform": "laptop"
   },
   {
@@ -184,8 +175,8 @@
     "scenario": "HEAVY",
     "jobs": 100,
     "seed": 1001,
-    "rem_runs": 40,
-    "ref_sec": 495.54,
+    "rem_runs": 12,
+    "ref_sec": 148.66,
     "platform": "laptop"
   },
   {
@@ -193,8 +184,8 @@
     "scenario": "HEAVY",
     "jobs": 100,
     "seed": 1002,
-    "rem_runs": 40,
-    "ref_sec": 495.54,
+    "rem_runs": 5,
+    "ref_sec": 61.94,
     "platform": "laptop"
   },
   {
@@ -202,17 +193,8 @@
     "scenario": "HEAVY",
     "jobs": 100,
     "seed": 1003,
-    "rem_runs": 40,
-    "ref_sec": 495.54,
-    "platform": "laptop"
-  },
-  {
-    "workload": "HEAVY-100-1004",
-    "scenario": "HEAVY",
-    "jobs": 100,
-    "seed": 1004,
-    "rem_runs": 3,
-    "ref_sec": 200.46,
+    "rem_runs": 5,
+    "ref_sec": 61.94,
     "platform": "laptop"
   },
   {
@@ -256,44 +238,8 @@
     "scenario": "HEAVY",
     "jobs": 100,
     "seed": 1009,
-    "rem_runs": 40,
-    "ref_sec": 495.54,
-    "platform": "laptop"
-  },
-  {
-    "workload": "BURSTY-100-1005",
-    "scenario": "BURSTY",
-    "jobs": 100,
-    "seed": 1005,
     "rem_runs": 5,
-    "ref_sec": 123.94,
-    "platform": "laptop"
-  },
-  {
-    "workload": "BURSTY-100-1006",
-    "scenario": "BURSTY",
-    "jobs": 100,
-    "seed": 1006,
-    "rem_runs": 5,
-    "ref_sec": 131.11,
-    "platform": "laptop"
-  },
-  {
-    "workload": "BURSTY-100-1007",
-    "scenario": "BURSTY",
-    "jobs": 100,
-    "seed": 1007,
-    "rem_runs": 3,
-    "ref_sec": 200.46,
-    "platform": "laptop"
-  },
-  {
-    "workload": "BURSTY-100-1008",
-    "scenario": "BURSTY",
-    "jobs": 100,
-    "seed": 1008,
-    "rem_runs": 3,
-    "ref_sec": 200.46,
+    "ref_sec": 61.94,
     "platform": "laptop"
   },
   {
@@ -301,8 +247,8 @@
     "scenario": "BURSTY",
     "jobs": 100,
     "seed": 1010,
-    "rem_runs": 40,
-    "ref_sec": 495.54,
+    "rem_runs": 13,
+    "ref_sec": 161.05,
     "platform": "laptop"
   },
   {
